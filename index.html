@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b6b3a">
 <title>NewLife NL — Commande QR</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/newlife-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/newlife-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NewLife NL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -92,7 +98,7 @@ body.dashboard-open .top{padding:16px 22px;margin-bottom:16px}
     <div class="card"><p class="eyebrow">SERVICE</p><h2>Le parcours d’une commande</h2><div class="quick-flow">
       <div class="quick-step"><span class="quick-num">01</span><div><b>Caisse</b><small>Réception puis transmission</small></div></div><div class="quick-step"><span class="quick-num">02</span><div><b>Cuisine</b><small>Réception, préparation et plat prêt</small></div></div><div class="quick-step"><span class="quick-num">03</span><div><b>Service</b><small>Transmission au serveur et service</small></div></div><div class="quick-step"><span class="quick-num">04</span><div><b>Paiement</b><small>Règlement et clôture de la commande</small></div></div>
     </div></div>
-    <div class="card"><p class="eyebrow">À IMPRIMER</p><h2>QR code des tables</h2><p class="hint">Les clients scannent ce code pour consulter le menu.</p><div id="qr" class="qr-box"></div></div>
+    <div class="card"><p class="eyebrow">À IMPRIMER</p><h2>QR code des tables</h2><p class="hint">Les clients scannent ce code pour consulter le menu.</p><div id="qr" class="qr-box"></div></div><div class="card"><p class="eyebrow">APPLICATION PROPRIÉTAIRE</p><h2>Installer NewLife NL</h2><p class="hint">Windows et Android : Chrome ou Edge, menu ⋮ puis « Installer l’application ».<br>iPhone et iPad : ouvrez cette page dans Safari, touchez Partager puis « Sur l’écran d’accueil ».</p><button id="installApp" class="cta" hidden>Installer sur cet appareil</button><p id="installHint" class="hint">L’application s’ouvrira directement sur l’espace gérant.</p></div>
   </aside></div>
   <div class="settings-heading"><p class="eyebrow">CONFIGURATION</p><h2>Gérer l’établissement</h2></div>
   <div class="settings-grid">
@@ -210,6 +216,11 @@ document.addEventListener("click",async e=>{const share=e.target.closest("[data-
 $("opFilter").addEventListener("change",renderManager);$("opSearch").addEventListener("input",renderManager);
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{location.hash="#"+b.dataset.tab});window.addEventListener("hashchange",route);
 sb.channel("qr-menu-public").on("postgres_changes",{event:"*",schema:"public",table:"qr_menu_items"},()=>loadMenu()).subscribe();
+let installPromptEvent=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPromptEvent=event;$("installApp").hidden=false});
+$("installApp").onclick=async()=>{if(!installPromptEvent){$("installHint").textContent="Utilisez le menu du navigateur pour installer NewLife NL.";return}installPromptEvent.prompt();const choice=await installPromptEvent.userChoice;$("installHint").textContent=choice.outcome==="accepted"?"Installation lancée.":"Vous pourrez installer NewLife NL plus tard.";installPromptEvent=null;$("installApp").hidden=true};
+window.addEventListener("appinstalled",()=>{$("installHint").textContent="NewLife NL est installé sur cet appareil.";$("installApp").hidden=true});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 loadMenu().then(route);
 </script>
 </body>
