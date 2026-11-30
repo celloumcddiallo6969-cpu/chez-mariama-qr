@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b6b3a">
-<title>Chez Mariama — Commande QR</title>
+<title>NewLife NL — Commande QR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -72,17 +72,17 @@ body.dashboard-open .top{padding:16px 22px;margin-bottom:16px}
 </head>
 <body>
 <main>
-  <div class="top"><div class="brand"><span class="mark"></span><span id="brandName">Chez Mariama</span></div><button id="signout" class="soft small" hidden>Déconnexion</button></div>
+  <div class="top"><div class="brand"><span class="mark"></span><span id="brandName">NewLife NL</span></div><button id="signout" class="soft small" hidden>Déconnexion</button></div>
   <nav id="tabs" class="tabs" hidden>
     <button id="tab-client" data-tab="client">Client</button><button id="tab-caisse" data-tab="caisse">Caisse</button><button id="tab-cuisine" data-tab="cuisine">Cuisine</button><button id="tab-serveur" data-tab="serveur">Serveur</button><button id="tab-gerant" data-tab="gerant">Gérant</button>
   </nav>
   <div id="notice" class="offline" hidden></div>
-  <section id="client"><h1 id="restaurantTitle">Chez Mariama</h1><p class="sub">Choisissez vos plats, puis envoyez la commande.</p><div id="cats" class="cats"></div><div id="list"></div></section>
+  <section id="client"><h1 id="restaurantTitle">NewLife NL</h1><p class="sub">Choisissez vos plats, puis envoyez la commande.</p><div id="cats" class="cats"></div><div id="list"></div></section>
   <section id="caisse" hidden><h1>Caisse</h1><p class="sub">Transmettez chaque nouvelle commande à la cuisine dans l’ordre d’arrivée. La caisse relaie aussi les plats prêts au serveur.</p><div id="cl"></div></section>
   <section id="cuisine" hidden><h1>Cuisine</h1><p class="sub">Confirmez la réception, indiquez si la préparation est en cours ou en attente, puis marquez le plat prêt.</p><div id="kl"></div></section>
   <section id="serveur" hidden><h1>Serveur</h1><p class="sub">Servez les plats transmis par la caisse, puis marquez chaque commande comme servie.</p><div id="sl"></div></section>
   <section id="gerant" hidden>
-  <div class="dashboard-hero"><div class="hero-copy"><p class="eyebrow">CHEZ MARIAMA · ESPACE GÉRANT</p><h1>Tableau de bord <span class="sparkle">✦</span></h1><p class="sub">Toutes les opérations de votre établissement, réunies et synchronisées en direct.</p></div><div class="hero-meta"><span class="live-badge"><i class="live-dot"></i> Suivi en direct</span><span id="dashboardDate"></span></div></div>
+  <div class="dashboard-hero"><div class="hero-copy"><p class="eyebrow">NEWLIFE NL · ESPACE GÉRANT</p><h1>Tableau de bord <span class="sparkle">✦</span></h1><p class="sub">Toutes les opérations de votre établissement, réunies et synchronisées en direct.</p></div><div class="hero-meta"><span class="live-badge"><i class="live-dot"></i> Suivi en direct</span><span id="dashboardDate"></span></div></div>
   <div id="opMetrics" class="metric-grid"></div>
   <div class="dashboard-columns"><div class="dashboard-primary"><div class="card dashboard-panel">
     <div class="panel-head"><div><p class="eyebrow">ACTIVITÉ DE L’ÉTABLISSEMENT</p><h2>Flux des commandes</h2></div><label class="filter-label">État<select id="opFilter" aria-label="Filtrer les commandes"><option value="">Toutes</option><option value="caisse">À la caisse</option><option value="cuisine">En cuisine</option><option value="preparation">En préparation</option><option value="pret_caisse">Prêtes à transmettre</option><option value="serveur">À servir</option><option value="servi">Servies</option><option value="paye">Payées</option></select></label></div>
