@@ -1,0 +1,38 @@
+{
+  "id": "./?app=manager",
+  "name": "NewLife NL",
+  "short_name": "NewLife",
+  "description": "Gestion du restaurant NewLife NL : commandes, caisse, cuisine et service.",
+  "start_url": "./?source=installed#gerant",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f2",
+  "theme_color": "#103923",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/newlife-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/newlife-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Espace gérant",
+      "short_name": "Gérant",
+      "url": "./?source=shortcut#gerant"
+    },
+    {
+      "name": "Commandes clients",
+      "short_name": "Menu client",
+      "url": "./"
+    }
+  ]
+}
